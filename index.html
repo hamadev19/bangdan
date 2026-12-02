@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>بەرنامەی گشتگیری ئیسلامی v14 Pro PWA - Hama Dev</title>
+<title>بەرنامەی گشتگیری ئیسلامی v16 Ultra PWA - Hama Dev</title>
 <meta name="theme-color" content="#10b981">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1815,6 +1815,17 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
       <div style="font-size:12px; line-height:1.8; margin-bottom:4px;" id="dailyAyahKu"></div>
       <div style="font-size:11px; color:var(--text-muted);" id="dailyAyahRef"></div>
     </div>
+
+    <div class="card" style="text-align:right; border:1px solid var(--gold);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--gold);">📺 پەخشی ڕاستەوخۆی مەککە و مەدینە</strong>
+        <span style="font-size:11px; color:var(--danger); font-weight:bold;">● LIVE</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+        <a href="https://www.youtube.com/results?search_query=Makkah+Live+HD" target="_blank" rel="noopener noreferrer" style="background:rgba(16,185,129,0.18); color:var(--accent); border:1px solid var(--accent); padding:8px; border-radius:10px; text-align:center; text-decoration:none; font-size:12px; font-weight:bold;">🕋 مەککەی پیرۆز</a>
+        <a href="https://www.youtube.com/results?search_query=Madinah+Live+HD" target="_blank" rel="noopener noreferrer" style="background:rgba(245,158,11,0.18); color:var(--gold); border:1px solid var(--gold); padding:8px; border-radius:10px; text-align:center; text-decoration:none; font-size:12px; font-weight:bold;">🕌 مەدینەی منەوەرە</a>
+      </div>
+    </div>
   </div>
 
   <div id="tab-qibla" class="tab-content">
@@ -2032,6 +2043,16 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
         <button onclick="nextSurah()">سوڕەتی دواتر ⏮️</button>
       </div>
 
+
+      <div class="card" style="text-align:right; background:rgba(16,185,129,0.08); border:1px solid var(--accent); margin-bottom:10px;">
+        <strong style="font-size:12px; color:var(--accent);">📖 ئادابەکانی پێش دەستکردن بە خوێندنی قورئان</strong>
+        <div style="font-size:12px; line-height:1.8; margin-top:4px;">
+          ١. دەستنوێژگرتن و پاکوخاوێنی.<br>
+          ٢. گوتنی: <strong>أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</strong> پاشان <strong>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</strong>.<br>
+          ٣. خوێندنەوە بە هێمنی و تێڕامان لە مانای ئایەتەکان.
+        </div>
+      </div>
+
       <div class="quran-text" id="quranContent">تکایە چاوەڕێ بکە بۆ هێنانی ئایەتەکان...</div>
     </div>
   </div>
@@ -2126,9 +2147,27 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
         <button class="guide-tab-btn active" id="gtab-wudu" onclick="switchGuidePanel('wudu')">💧 دەستنوێژ</button>
         <button class="guide-tab-btn" id="gtab-prayer" onclick="switchGuidePanel('prayer')">🕌 شێوازی نوێژ</button>
         <button class="guide-tab-btn" id="gtab-prophets" onclick="switchGuidePanel('prophets')">📖 پێغەمبەران</button>
+        <button class="guide-tab-btn" id="gtab-hajj" onclick="switchGuidePanel('hajj')">🕋 حەج و عومرە</button>
       </div>
       <div class="guide-panel" id="guidePanelContent"></div>
       <button onclick="cycleProphetStory()" id="nextProphetBtn" style="display:none; background:var(--gold); color:#0b1120; font-weight:bold; padding:8px 12px; margin-top:8px; width:100%;">چیرۆکی پێغەمبەرێکی تر ↻</button>
+    </div>
+
+
+    <div class="card" style="text-align:right;">
+      <strong style="font-size:13px; color:var(--accent);">🤝 دوعای سەردانی نەخۆش و سەرەخۆشی</strong>
+      <div style="font-size:12px; line-height:1.9; margin-top:8px;">
+        <div style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid var(--card-border);">
+          <strong style="color:var(--gold);">١. کاتی سەردانی نەخۆش (٧ جار):</strong><br>
+          أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ.<br>
+          <span style="color:var(--text-muted); font-size:11px;">داوا لە خودای گەورە و پەروەردگاری عەرشی مەزن دەکەم شیفات بدات.</span>
+        </div>
+        <div>
+          <strong style="color:var(--gold);">٢. دوعای سەرەخۆشی (تەعزیە):</strong><br>
+          إِنَّ لِلَّهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلٌّ عِنْدَهُ بِأَجَلٍ مُسَمًّى، فَلْتَصْبِرْ وَلْتَحْتَسِبْ.<br>
+          <span style="color:var(--text-muted); font-size:11px;">بێگومان ئەوەی خودا بردوویەتییەوە هەر هی خۆیەتی، و ئەوەشی بەخشیویەتی هەر هی خۆیەتی، و هەموو شتێک لای ئەو کاتێکی دیاریکراوی هەیە، بۆیە ئارام بگرە و چاوەڕێی پاداشت بە.</span>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -3710,7 +3749,7 @@ function restoreSavedInputs() {
 }
 
 function exportAllAppData() {
-  const backupObj = { app: "HamaDev_Islamic_PWA_v14", exportedAt: new Date().toISOString(), data: {} };
+  const backupObj = { app: "HamaDev_Islamic_PWA_v16_Ultra", exportedAt: new Date().toISOString(), data: {} };
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     backupObj.data[k] = localStorage.getItem(k);
@@ -3904,7 +3943,12 @@ const islamicQuizBank = [
   { q: "یەکەم سوڕەت کە لە قورئاندا دابەزی کام ئایەتانەی تێدابوو؟", opts: ["سورة الفاتحة", "سەرەتای سورة العلق", "سورة المدثر", "سورة الإخلاص"], ans: 1, exp: "یەکەم وەحی بە (اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ) لە سوڕەتی العلق دەستی پێکرد." },
   { q: "کام سوڕەت لە ڕۆژی هەینیدا خوێندنی سوننەتە و دەبێتە ڕووناکی؟", opts: ["سورة الكهف", "سورة الملك", "سورة الدخان", "سورة الجمعة"], ans: 0, exp: "خوێندنی سوڕەتی الكهف لە ڕۆژی هەینیدا خێر و ڕووناکی نێوان دوو هەینییە." },
   { q: "لە کام سوڕەتدا ناوی (اللَّه) لە هەموو ئایەتەکانیدا هاتووە؟", opts: ["سورة الإخلاص", "سورة المجادلة", "سورة الحشر", "سورة الصف"], ans: 1, exp: "لە سوڕەتی المجادلةدا لە هەموو ئایەتەکانیدا ناوی پیرۆزی اللَّه هاتووە." },
-  { q: "شەوی قەدر لە کام مانگی کۆچیدایە؟", opts: ["شەعبان", "ڕەمەزان", "موحەڕەم", "زیلحەججە"], ans: 1, exp: "شەوی قەدر لە دە شەوی کۆتایی مانگی ڕەمەزانی پیرۆزدایە." }
+  { q: "شەوی قەدر لە کام مانگی کۆچیدایە؟", opts: ["شەعبان", "ڕەمەزان", "موحەڕەم", "زیلحەججە"], ans: 1, exp: "شەوی قەدر لە دە شەوی کۆتایی مانگی ڕەمەزانی پیرۆزدایە." },
+  { q: "کام سوڕەت بە (بِسْمِ اللَّهِ) دەست پێ ناکات؟", opts: ["سورة التوبة", "سورة الأنفال", "سورة الرعد", "سورة النمل"], ans: 0, exp: "سوڕەتی التوبة تاکە سوڕەتە لە قورئاندا کە بە بسم الله دەست پێ ناکات." },
+  { q: "چەند پێغەمبەر ناویان لە قورئانی پیرۆزدا هاتووە؟", opts: ["٢٠ پێغەمبەر", "٢٥ پێغەمبەر", "٣٠ پێغەمبەر", "١٥ پێغەمبەر"], ans: 1, exp: "ناوی ٢٥ پێغەمبەر و نێردراو لە قورئانی پیرۆزدا باس کراوە." },
+  { q: "کام مانگ یەکەم مانگی ساڵنامەی کۆچییە؟", opts: ["ڕەمەزان", "موحەڕەم", "سەفەر", "ڕەجەب"], ans: 1, exp: "مانگی موحەڕەم یەکەم مانگی ساڵنامەی کۆچییە." },
+  { q: "قیبلەی یەکەمی موسڵمانان پێش کەعبەی پیرۆز کوێ بوو؟", opts: ["مزگەوتی قوبا", "مزگەوتی ئەقسا", "مزگەوتی نەبەوی", "ئەشکەوتی حەرا"], ans: 1, exp: "مزگەوتی ئەقسا لە قودس یەکەم قیبلەی موسڵمانان بوو." },
+  { q: "سێیەکی کۆتایی شەو چ فەزڵێکی تایبەتی هەیە؟", opts: ["کاتی خەوتنە", "کاتی وەڵامدانەوەی دوعا و استغفارە", "کاتی فەرزبوونی ڕۆژووە", "هیچیان"], ans: 1, exp: "لە سێیەکی کۆتایی شەودا خودای گەورە دوعا و داوای لێخۆشبوونی بەندەکانی وەڵام دەداتەوە." }
 ];
 
 let quizScore = parseInt(localStorage.getItem("islamic_quiz_score") || "0", 10);
@@ -3962,7 +4006,9 @@ const dailyHadiths = [
   { ar: "الْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", ku: "قسە و وشەی چاک و جوان خێر و سەدەقەیە.", src: "صحیح البخاري ومسلم" },
   { ar: "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ", ku: "خۆشەویستترین کردەوە لای خودا ئەوەیە کە بەردەوام بێت ئەگەر کەمیش بێت.", src: "صحیح البخاري ومسلم" },
   { ar: "مَنْ لَا يَرْحَمْ لَا يُرْحَمْ", ku: "ئەوەی ڕەحم نەکات، ڕەحمی پێ ناکرێت.", src: "صحیح البخاري ومسلم" },
-  { ar: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", ku: "زەردەخەنە و ڕووخۆشیت بەرامبەر براکەت بۆ تۆ سەدەقەیە.", src: "سنن الترمذي" }
+  { ar: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ", ku: "زەردەخەنە و ڕووخۆشیت بەرامبەر براکەت بۆ تۆ سەدەقەیە.", src: "سنن الترمذي" },
+  { ar: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", ku: "هەر کەسێک ڕێگایەک بگرێتەبەر بۆ داواکردنی زانست، خودا بەهۆیەوە ڕێگای بەهەشتی بۆ ئاسان دەکات.", src: "صحیح مسلم" },
+  { ar: "الدُّعَاءُ هُوَ الْعِبَادَةُ", ku: "دوعا و پاڕانەوە خودی عیبادەتە.", src: "سنن أبي داود والترمذي" }
 ];
 
 let hadithIdx = new Date().getDate() % dailyHadiths.length;
@@ -4009,18 +4055,34 @@ const prophetStoriesList = [
   { title: "پێغەمبەر ئیبراهیم (عەلیە سەلام)", story: "باوکی پێغەمبەران و خەلیلی ڕەحمان بوو؛ بە دڵێکی پاک و تەسلیمبوون بە فەرمانی خودا هەنگاوی نا و کەعبەی پیرۆزی بڵند کردەوە. پەند: تەواو تەسلیمبوون بە فەرمانی خودا." },
   { title: "پێغەمبەر یووسف (عەلیە سەلام)", story: "لە بیردا هەڵدرا و دواتر بووە خاوەن دەسەڵات و ڕزق؛ براکانی بە لێبووردن و بەخشندەیی بەسەر کردەوە. پەند: لێبووردن و چاکە لە کاتی دەسەڵاتدا." },
   { title: "پێغەمبەر موسا (عەلیە سەلام)", story: "ڕووبەڕووی ستەمی فیرعەون بووەوە و بە ئیزنی خودا گەلی ئیسرائیلی ڕزگار کرد و تەوراتی پێدرا. پەند: پشتبەستن بە خودا لە کاتی سەختیدا." },
-  { title: "پێغەمبەر موحەممەد ﷺ", story: "خاتەمی پێغەمبەران و ڕەحمەتە بۆ هەموو جیهان؛ قورئانی پیرۆزی پێدرا و کۆمەڵگایەکی لەسەر ڕاستگۆیی، دادپەروەری و برایەتی بنیات نا." }
+  { title: "پێغەمبەر موحەممەد ﷺ", story: "خاتەمی پێغەمبەران و ڕەحمەتە بۆ هەموو جیهان؛ قورئانی پیرۆزی پێدرا و کۆمەڵگایەکی لەسەر ڕاستگۆیی، دادپەروەری و برایەتی بنیات نا." },
+  { title: "پێغەمبەر عیسا (عەلیە سەلام)", story: "بە موعجیزەی خودا بەبێ باوک لە دایک بوو، هەر لە بێشکەدا قسەی کرد و بە ئیزنی خودا نەخۆشی چاک دەکردەوە. پەند: پاکی و دڵسۆزی لە بەندایەتیدا." },
+  { title: "پێغەمبەر یونس (عەلیە سەلام)", story: "کاتێک لە سکی نەهەنگەکەدا بوو بەم زیکرە بانگی خودای کرد: (لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ) و خودا ڕزگاری کرد. پەند: هەرگیز لە ڕەحمەتی خودا نائومێد مەبە." },
+  { title: "پێغەمبەر ئەیووب (عەلیە سەلام)", story: "ساڵانێکی زۆر لەسەر نەخۆشی و لەدەستدانی ماڵ و منداڵ ئارامی گرت تا خودا شیفای دا و هەموو شتێکی بە زیادەوە پێ بەخشییەوە. پەند: پاداشتی ئارامگرتن بێ سنوورە." },
+  { title: "پێغەمبەر سولەیمان (عەلیە سەلام)", story: "خودا پادشایەتییەکی بێهاوتا، تێگەیشتن لە زمانی باڵندە و مێروولە، و ژێردەستکردنی بای پێ بەخشیبوو، بەڵام هەمیشە سوپاسگوزاری خودا بوو. پەند: شوکرانەبژێری لە کاتی بوونی نیعمەتدا." }
 ];
 
 let prophetIdx = 0;
 function switchGuidePanel(tabName) {
-  ["wudu", "prayer", "prophets"].forEach(t => {
+  ["wudu", "prayer", "prophets", "hajj"].forEach(t => {
     const btn = document.getElementById("gtab-" + t);
     if (btn) btn.classList.toggle("active", t === tabName);
   });
   const panel = document.getElementById("guidePanelContent");
   const nextBtn = document.getElementById("nextProphetBtn");
   if (!panel) return;
+  if (tabName === "hajj") {
+    if (nextBtn) nextBtn.style.display = "none";
+    panel.innerHTML = `
+      <strong>🕋 هەنگاوەکانی عومرە و حەج بە کورتی:</strong><br>
+      ١. <strong>ئیحرام:</strong> خۆشۆردن، لەبەرکردنی پۆشاکی ئیحرام لە میقات و وتنی: <em>(لَبَّيْكَ اللَّهُمَّ عُمْرَةً / حَجًّا)</em>.<br>
+      ٢. <strong>تەواف:</strong> ٧ جار سوڕانەوە بە دەوری کەعبەی پیرۆزدا بە پێچەوانەی میلی کاتژمێر و لە بەردی ڕەشەوە دەست پێدەکات.<br>
+      ٣. <strong>نوێژی تەواف:</strong> ٢ ڕکات نوێژ لە پشت مەقامی ئیبراهیم (عەلیە سەلام).<br>
+      ٤. <strong>سەعی نێوان سەفا و مەروە:</strong> ٧ جار هاتوچۆکردن لە نێوان سەفا و مەروەدا.<br>
+      ٥. <strong>تاشین یان کورتکردنەوەی قژ:</strong> بەمەش عومرەکە تەواو دەبێت و لە ئیحرام دەردەچیت.
+    `;
+    return;
+  }
   if (tabName === "wudu") {
     if (nextBtn) nextBtn.style.display = "none";
     panel.innerHTML = `
@@ -4384,7 +4446,9 @@ const islamicQuotes = [
   { text: "دڵەکانیش وەک جەستە ماندوو دەبن، بۆیە بە حیکمەت و یادی خودا پشوویان پێ بدەن.", author: "عەلی کوڕی ئەبوتاڵیب (ڕەزای خودای لێبێت)" },
   { text: "ئەوەی دونیای بۆ قیامەت بفرۆشێت هەردووکیان دەباتەوە، و ئەوەی قیامەت بە دونیا بفرۆشێت هەردووکیان دەدۆڕێنێت.", author: "حەسەنی بەسری" },
   { text: "ئارامگرتن نیوەی ئیمانە، و یەقین هەموو ئیمانە.", author: "عەبدوڵڵای کوڕی مەسعود" },
-  { text: "زۆرترین شت کە مرۆڤ دەباتە بەهەشتەوە: تەقوای خودا و ڕەوشت بەرزییە.", author: "فەرموودەی پێغەمبەر ﷺ" }
+  { text: "زۆرترین شت کە مرۆڤ دەباتە بەهەشتەوە: تەقوای خودا و ڕەوشت بەرزییە.", author: "فەرموودەی پێغەمبەر ﷺ" },
+  { text: "هەرگیز دڵتەنگ مەبە بۆ شتێک کە لەدەستت چووە، چونکە نازانیت خێری خودا لە چیدایە.", author: "حەسەنی بەسری" },
+  { text: "تەقوا ئەوەیە کە خودا لەو شوێنەدا بتبینێت کە فەرمانی پێکردوویت، و لەو شوێنەدا نەت بینێت کە ڕێگری لێکردوویت.", author: "زانایانی ئیسلام" }
 ];
 let quoteIdx = 0;
 function renderIslamicQuote() {
