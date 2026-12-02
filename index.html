@@ -1748,13 +1748,72 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
       <div id="backupStatusText" style="font-size:11px; color:var(--accent); margin-top:8px;"></div>
     </div>
 
-    <div class="daily-ayah-box">
+
+    <!-- 1. کاتژمێری ڕاستەوخۆ و ڕۆژژمێری کۆچی و زایینی -->
+    <div class="card" style="text-align:right;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:12px; font-weight:bold; color:var(--gold);">🌟 ئایەتی ڕۆژ</span>
-        <button onclick="nextDailyAyah()" style="background:rgba(245,158,11,0.2); color:var(--gold); padding:4px 10px; font-size:11px;">ئایەتێکی تر ↻</button>
+        <strong style="color:var(--accent); font-size:13px;">🕰️ کاتژمێری زیندوو و ڕۆژژمێر</strong>
+        <span id="liveClockDigital" style="font-size:15px; font-weight:bold; color:var(--gold); direction:ltr;">--:--:--</span>
+      </div>
+      <div id="gregorianFullDate" style="font-size:12px; color:var(--text-muted); margin-top:4px;">بەرواری زایینی...</div>
+    </div>
+
+    <!-- 2. حیسابکەری تەمەن بە کۆچی و زایینی -->
+    <div class="card" style="text-align:right;">
+      <strong style="font-size:13px; color:var(--accent);">🎂 حیسابکەری تەمەن (بە ساڵی زایینی و کۆچی)</strong>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <input type="date" id="birthDateInput" style="flex:1; padding:7px 10px; font-size:12px;">
+        <button onclick="calculateIslamicAge()" style="background:var(--accent); color:white; padding:7px 12px; font-weight:bold; font-size:12px;">حیسابکردن</button>
+      </div>
+      <div id="islamicAgeResult" style="font-size:12px; color:var(--text-muted); margin-top:6px;">بەرواری لەدایکبوونت هەڵبژێرە بۆ زانینی تەمەنت بە ساڵی کۆچی و زایینی.</div>
+    </div>
+
+    <!-- 3. ڕێبەری ٥ پایەکەی ئیسلام و ٦ پایەکەی ئیمان -->
+    <div class="card" style="text-align:right;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--gold);">🏛️ پایەکانی ئیسلام و ئیمان</strong>
+        <button onclick="togglePillarsView()" id="pillarsToggleBtn" style="background:rgba(16,185,129,0.18); color:var(--accent); border:1px solid var(--accent); padding:4px 9px; font-size:11px;">گۆڕین ↻</button>
+      </div>
+      <div id="pillarsContentBox" style="font-size:12px; line-height:1.9; margin-top:8px;">
+        <strong>٥ پایەکەی ئیسلام:</strong><br>
+        ١. شایەتمان (أشهد أن لا إله إلا الله وأشهد أن محمداً رسول الله)<br>
+        ٢. ئەنجامدانی پێنج نوێژەکە<br>
+        ٣. دانی زەکاتی ماڵ<br>
+        ٤. ڕۆژووگرتنی مانگی ڕەمەزان<br>
+        ٥. حەجکردنی ماڵی خودا بۆ کەسێک توانای هەبێت.
+      </div>
+    </div>
+
+    <!-- 4. ئاگادارکەرەوەی پێش بانگ (١٠ خولەک پێش بانگ) -->
+    <div class="card" style="text-align:right;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--accent);">⏰ ئاگادارکەرەوەی پێش بانگ (١٠ خولەک پێشتر)</strong>
+        <button id="preAdhanToggleBtn" onclick="togglePreAdhanAlert()" style="background:rgba(16,185,129,0.18); color:var(--accent); border:1px solid var(--accent); padding:4px 10px; font-size:11px; font-weight:bold;">چالاک</button>
+      </div>
+      <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">١٠ خولەک پێش هەر بانگێک بە دەنگێکی نەرم و ئاگادارکەرەوە ئاگادارت دەکاتەوە بۆ دەستنوێژگرتن.</div>
+    </div>
+
+    <!-- 5. پەند و وتەی ناودارانی ئیسلام -->
+    <div class="card" style="text-align:right; border-right:4px solid var(--accent);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--accent);">💎 وتە و پەندی زانایان و هاوەڵان</strong>
+        <button onclick="nextIslamicQuote()" style="background:rgba(245,158,11,0.2); color:var(--gold); padding:4px 9px; font-size:11px;">وتەی تر ↻</button>
+      </div>
+      <div id="islamicQuoteText" style="font-size:13px; line-height:1.9; margin-top:6px;"></div>
+      <div id="islamicQuoteAuthor" style="font-size:11px; color:var(--gold); margin-top:4px; font-weight:bold;"></div>
+    </div>
+
+    <div class="daily-ayah-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <span style="font-size:12px; font-weight:bold; color:var(--gold);">🌟 ئایەتی ڕۆژ (<span id="dailyAyahCounter">1/30</span>)</span>
+        <div style="display:flex; gap:5px;">
+          <button onclick="copyDailyAyah()" style="background:rgba(16,185,129,0.2); color:var(--accent); padding:4px 8px; font-size:11px;">📋 کۆپی</button>
+          <button onclick="nextDailyAyah()" style="background:rgba(245,158,11,0.2); color:var(--gold); padding:4px 10px; font-size:11px;">ئایەتێکی تر ↻</button>
+        </div>
       </div>
       <div class="daily-ayah-ar" id="dailyAyahAr"></div>
-      <div style="font-size:12px; color:var(--text-muted);" id="dailyAyahRef"></div>
+      <div style="font-size:12px; line-height:1.8; margin-bottom:4px;" id="dailyAyahKu"></div>
+      <div style="font-size:11px; color:var(--text-muted);" id="dailyAyahRef"></div>
     </div>
   </div>
 
@@ -1902,6 +1961,18 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
         <button class="quran-mini-btn" style="grid-column: span 2; border-color:var(--accent); color:var(--accent);" onclick="downloadJuz30Offline()">📦 دابەزاندنی هەموو جوزئی ٣٠ (سوڕەتەکانی ٧٨ تا ١١٤ - ئۆفلاین)</button>
       </div>
 
+
+      <div class="quran-extra-toolbar" style="margin-top:6px;">
+        <button class="quran-mini-btn" onclick="changeKurdishFontSize(-1)">کوردی A-</button>
+        <button class="quran-mini-btn" onclick="changeKurdishFontSize(1)">کوردی A+</button>
+        <button class="quran-mini-btn" style="grid-column: span 2; border-color:var(--gold); color:var(--gold);" onclick="toggleKhatmaDuaBox()">🤲 دوعای تەواوکردنی خەتمی قورئان</button>
+      </div>
+      <div id="khatmaDuaPanel" style="display:none; text-align:right; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); border-radius:12px; padding:12px; margin-top:8px; font-size:13px; line-height:2;">
+        <strong style="color:var(--gold);">🤲 دوعای خەتمی قورئانی پیرۆز:</strong><br>
+        اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ وَارْزُقْنِي تِلَاوَتَهُ آنَاءَ اللَّيْلِ وَأَطْرَافَ النَّهَارِ وَاجْعَلْهُ لِي حُجَّةً يَا رَبَّ الْعَالَمِينَ.<br>
+        <span style="font-size:12px; color:var(--text-muted);">مانای کوردی: خودایە بەهۆی قورئانەوە ڕەحمم پێ بکە و بیکە بە پێشەوا و ڕووناکی و ڕێنموویی و ڕەحمەت بۆم، خودایە ئەوەی لێم لەبیرچووەتەوە بیرم بهێنەرەوە و ئەوەی نایزانم فێرم بکە.</span>
+      </div>
+
       <div id="tajweedGuideBox" style="display:none; text-align:right; background:rgba(16,185,129,0.08); border:1px solid var(--card-border); border-radius:12px; padding:10px; margin-top:8px; font-size:12px; line-height:1.8;">
         <strong>📖 بنەما سەرەکییەکانی خوێندنەوەی قورئان:</strong><br>
         • <strong>غوننە (نّ / مّ):</strong> هێشتنەوەی دەنگ لە لووتدا بە ئەندازەی ٢ جووڵە.<br>
@@ -2007,6 +2078,28 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
       </div>
     </div>
 
+
+    <div class="card" style="text-align:right;">
+      <strong style="font-size:13px; color:var(--gold);">✨ حیسابکەری پاداشتی خوێندنی قورئان</strong>
+      <p style="font-size:11px; color:var(--text-muted); margin:4px 0 8px 0;">هەر پیتێک لە قورئان دە چاکەی هەیە؛ ژمارەی لاپەڕەکان بنووسە بۆ زانینی پاداشتەکەت:</p>
+      <div style="display:flex; gap:6px;">
+        <input type="number" id="quranPagesInput" min="1" placeholder="ژمارەی لاپەڕە (بۆ نموونە: 2)" style="flex:1; padding:7px 10px; font-size:12px;" oninput="calcQuranReward()">
+      </div>
+      <div id="quranRewardResult" style="font-size:12px; color:var(--accent); font-weight:bold; margin-top:6px;">پاداشتی خەمڵێنراو: 0 چاکە</div>
+    </div>
+
+    <div class="card" style="text-align:right;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--accent);">🌅 زیکرە کورتەکانی بەیانی و ئێوارە</strong>
+        <button onclick="toggleMorningEveningAzkar()" id="meAzkarBtn" style="background:rgba(16,185,129,0.18); color:var(--accent); border:1px solid var(--accent); padding:4px 9px; font-size:11px;">ئێواران ↻</button>
+      </div>
+      <div id="meAzkarContent" style="font-size:13px; line-height:1.9; margin-top:8px;">
+        <strong>زیکری بەیانیان:</strong><br>
+        أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.<br>
+        <span style="font-size:11px; color:var(--text-muted);">بەیانیمان کردەوە و هەموو موڵک و دەسەڵاتیش هەر بۆ خودایە...</span>
+      </div>
+    </div>
+
     <div class="card">
       <h3 style="margin-top:0;">💰 حیسابکەری زەکاتی ماڵ و نیساب</h3>
       <p style="font-size:12px; color:var(--text-muted); margin-top:0;">بڕی پارەی پاشەکەوتکراوت بنووسە (٢.٥٪ زەکاتەکەی دەردەکات)</p>
@@ -2094,6 +2187,16 @@ body, button, select, input, .ayah-kurdish, .info-chip, .nav-item {
       </div>
     </div>
 
+
+    <div class="card" style="margin-top:14px; text-align:right; border:1px solid var(--gold);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:13px; color:var(--gold);">🌟 ناوێکی پیرۆز بۆ تێڕامان و زیکر</strong>
+        <button onclick="pickRandomAllahName()" style="background:rgba(245,158,11,0.2); color:var(--gold); padding:4px 10px; font-size:11px;">ناوێکی تر ↻</button>
+      </div>
+      <div id="spotlightAllahName" style="font-family:'Amiri',serif; font-size:26px; color:var(--accent); font-weight:bold; margin-top:6px;">الرَّحْمَنُ</div>
+      <div id="spotlightAllahMeaning" style="font-size:12px; color:var(--text-muted);">زۆر بەبەزەیی بەرامبەر هەموو دروستکراوەکانی.</div>
+    </div>
+
     <div class="card" style="margin-top:14px; text-align:right;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h3 style="margin:0; font-size:15px;">🧠 تاقیکردنەوەی زانیاری ئیسلامی</h3>
@@ -2150,13 +2253,36 @@ const cityCoords = {
 };
 
 const dailyAyahs = [
-  { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", ref: "سورة البقرة - ئایەتی ١٥٢" },
-  { ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", ref: "سورة الشرح - ئایەتی ٦" },
-  { ar: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", ref: "سورة الطلاق - ئایەتی ٣" },
-  { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", ref: "سورة الرعد - ئایەتی ٢٨" },
-  { ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", ref: "سورة البقرة - ئایەتی ٢٠١" },
-  { ar: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", ref: "سورة البقرة - ئایەتی ٢٨٦" },
-  { ar: "وَقُل رَّبِّ زِدْنِي عِلْمًا", ref: "سورة طه - ئایەتی ١١٤" }
+  { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", ku: "یادی من بکەن منیش یادی ئێوە دەکەم، و سوپاسگوزارم بن و بێباوەڕی مەکەن.", ref: "سورة البقرة - ئایەتی ١٥٢" },
+  { ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", ku: "بەڕاستی لەگەڵ هەموو ناخۆشییەکدا خۆشی و ئاسانی هەیە.", ref: "سورة الشرح - ئایەتی ٦" },
+  { ar: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", ku: "هەر کەسێک پشت بە خودا ببەستێت، خودا بەسە بۆی.", ref: "سورة الطلاق - ئایەتی ٣" },
+  { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", ku: "ئاگادار بن! تەنها بە یادی خودا دڵەکان ئارام دەبنەوە.", ref: "سورة الرعد - ئایەتی ٢٨" },
+  { ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", ku: "پەروەردگارمان لە دونیادا چاکەمان پێ ببەخشە و لە قیامەتیشدا چاکەمان پێ ببەخشە و لە سزای ئاگر بمانپارێزە.", ref: "سورة البقرة - ئایەتی ٢٠١" },
+  { ar: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", ku: "خودا هیچ کەسێک ناخاتە ژێر بارێکەوە کە لە توانای خۆیدا نەبێت.", ref: "سورة البقرة - ئایەتی ٢٨٦" },
+  { ar: "وَقُل رَّبِّ زِدْنِي عِلْمًا", ku: "بڵێ: پەروەردگارم زانست و زانیاریم بۆ زیاد بکە.", ref: "سورة طه - ئایەتی ١١٤" },
+  { ar: "وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ", ku: "ئارام بگرە، چونکە بەڕاستی خودا پاداشتی چاکەکاران ون ناکات.", ref: "سورة هود - ئایەتی ١١٥" },
+  { ar: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", ku: "بڵێ: ئەی بەندەکانم کە زیادەڕۆییتان لەسەر خۆتان کردووە، بێهیوا مەبن لە ڕەحمەتی خودا.", ref: "سورة الزمر - ئایەتی ٥٣" },
+  { ar: "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ", ku: "خودا لە هەر کوێ بن لەگەڵتاندایە (بە زانست و چاودێری خۆی).", ref: "سورة الحديد - ئایەتی ٤" },
+  { ar: "رَبِّ اشْرَحْ لِي صَدْرِي * وَيَسِّرْ لِي أَمْرِي", ku: "پەروەردگارم سینگم بۆ فراوان بکە و کارەکانم بۆ ئاسان بکە.", ref: "سورة طه - ئایەتی ٢٥-٢٦" },
+  { ar: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", ku: "بەڕاستی خودا لەگەڵ ئارامگران و خۆڕاگراندایە.", ref: "سورة البقرة - ئایەتی ١٥٣" },
+  { ar: "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ", ku: "بێگومان پەروەردگارت ئەوەندەت پێ دەبەخشێت تا ڕازی دەبیت.", ref: "سورة الضحى - ئایەتی ٥" },
+  { ar: "ادْعُونِي أَسْتَجِبْ لَكُمْ", ku: "داوام لێ بکەن و لێم بپاڕێنەوە، وەڵامتان دەدەمەوە.", ref: "سورة غافر - ئایەتی ٦٠" },
+  { ar: "وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ", ku: "سەرکەوتنم تەنها بە یارمەتی خودایە، هەر پشتم بەو بەستووە و دەگەڕێمەوە بۆ لای ئەو.", ref: "سورة هود - ئایەتی ٨٨" },
+  { ar: "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا", ku: "تەسبیحات و ستایشی پەروەردگارت بکە و داوای لێخۆشبوونی لێ بکە، بەڕاستی ئەو زۆر تۆبەوەرگرە.", ref: "سورة النصر - ئایەتی ٣" },
+  { ar: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً", ku: "پەروەردگارمان دوای ئەوەی ڕێنموونیت کردین دڵەکانمان لامەدە و لە لای خۆتەوە ڕەحمەتمان پێ ببەخشە.", ref: "سورة آل عمران - ئایەتی ٨" },
+  { ar: "وَبِالْوَالِدَيْنِ إِحْسَانًا", ku: "لەگەڵ دایک و باوکتاندا چاکەکار و میهرەبان بن.", ref: "سورة الإسراء - ئایەتی ٢٣" },
+  { ar: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ", ku: "بەڕاستی نوێژ مرۆڤ دەپارێزێت لە خراپەکاری و تاوان.", ref: "سورة العنكبوت - ئایەتی ٤٥" },
+  { ar: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا * وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ", ku: "هەر کەسێک لە خودا بترسێت، خودا دەرگای ڕزگاربوونی بۆ دەکاتەوە و لە شوێنێکەوە ڕۆزی دەدات کە چاوەڕێی ناکات.", ref: "سورة الطلاق - ئایەتی ٢-٣" },
+  { ar: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", ku: "پەروەردگارم بمکە بە نوێژخوێن و لە نەوەکانیشم، پەروەردگارمان دوعاکەم لێ وەربگرە.", ref: "سورة إبراهيم - ئایەتی ٤٠" },
+  { ar: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", ku: "ئەگەر سوپاسگوزار بن، بە دڵنیاییەوە نیعمەتەکانتان بۆ زیاد دەکەم.", ref: "سورة إبراهيم - ئایەتی ٧" },
+  { ar: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", ku: "خودامان بەسە و چاکترین پشت و پەنایە.", ref: "سورة آل عمران - ئایەتی ١٧٣" },
+  { ar: "وَقُولُوا لِلنَّاسِ حُسْنًا", ku: "قسەی جوان و چاک لەگەڵ خەڵکدا بکەن.", ref: "سورة البقرة - ئایەتی ٨٣" },
+  { ar: "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا", ku: "خودا و فریشتەکانی سەڵەوات لەسەر پێغەمبەر دەدەن، ئەی باوەڕداران ئێوەش سەڵەوات و سەلامی لەسەر بدەن.", ref: "سورة الأحزاب - ئایەتی ٥٦" },
+  { ar: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", ku: "پەروەردگارمان هاوسەر و نەوەکانمان بکە بە مایەی ڕۆشنایی چاومان و بمانکە بە پێشەوا بۆ پارێزکاران.", ref: "سورة الفرقان - ئایەتی ٧٤" },
+  { ar: "وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ", ku: "هەرگیز بێهیوا مەبن لە ڕەحمەت و فەرەجی خودا.", ref: "سورة يوسف - ئایەتی ٨٧" },
+  { ar: "فَإِنَّ حَسْبَكَ اللَّهُ", ku: "بە دڵنیاییەوە خودا بەسە بۆ تۆ.", ref: "سورة الأنفال - ئایەتی ٦٢" },
+  { ar: "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ", ku: "ئێمە تۆمان نەناردووە تەنها وەک ڕەحمەت نەبێت بۆ هەموو جیهانیان.", ref: "سورة الأنبياء - ئایەتی ١٠٧" },
+  { ar: "سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ", ku: "سەلام و ئاشتی وتەیەکە لە لایەن پەروەردگارێکی میهرەبانەوە (بۆ بەهەشتییەکان).", ref: "سورة يس - ئایەتی ٥٨" }
 ];
 
 const allSurahs = [
@@ -2565,9 +2691,21 @@ function deleteCustomDua(idx) {
 }
 
 function renderDailyAyah() {
-  const item = dailyAyahs[ayahIndex % dailyAyahs.length];
+  const idx = ayahIndex % dailyAyahs.length;
+  const item = dailyAyahs[idx];
   document.getElementById("dailyAyahAr").textContent = item.ar;
+  const kuEl = document.getElementById("dailyAyahKu");
+  if (kuEl) kuEl.textContent = "مانای کوردی: " + (item.ku || "");
   document.getElementById("dailyAyahRef").textContent = item.ref;
+  const cntEl = document.getElementById("dailyAyahCounter");
+  if (cntEl) cntEl.textContent = `${idx + 1}/${dailyAyahs.length}`;
+}
+
+function copyDailyAyah() {
+  const item = dailyAyahs[ayahIndex % dailyAyahs.length];
+  const txt = `${item.ar}\nمانای کوردی: ${item.ku || ""}\n(${item.ref})`;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  showToast("ئایەتەکە کۆپی کرا.");
 }
 
 function nextDailyAyah() {
@@ -3003,7 +3141,13 @@ function onCityChange() {
   customCoords = null;
   const city = document.getElementById("citySelect").value;
   localStorage.setItem("islamic_city", city);
-  initApp();
+  updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp();
 }
 
 function detectLocationGPS() {
@@ -3019,11 +3163,23 @@ function detectLocationGPS() {
         lon: pos.coords.longitude,
         label: `GPS (${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)})`
       };
-      initApp();
+      updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp();
     },
     () => {
       showToast("نەتوانرا شوێنی GPS وەربگیرێت؛ لۆکەیشن چالاک بکە.");
-      initApp();
+      updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp();
     }
   );
 }
@@ -3451,7 +3607,13 @@ function updateNetworkBadge() {
   }
 }
 
-window.addEventListener("online", () => { updateNetworkBadge(); initApp(); });
+window.addEventListener("online", () => { updateNetworkBadge(); updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp(); });
 window.addEventListener("offline", updateNetworkBadge);
 
 function updateOfflineCacheCount() {
@@ -4089,14 +4251,26 @@ function onSchoolChange() {
   const val = document.getElementById("schoolSelect").value;
   localStorage.setItem("islamic_asr_school", val);
   document.getElementById("asrMethodBadge").textContent = val === "1" ? "حەنەفی" : "شافعی";
-  initApp();
+  updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp();
   showToast(val === "1" ? "کاتی عەسر گۆڕدرا بۆ مەزهەبی حەنەفی." : "کاتی عەسر گۆڕدرا بۆ مەزهەبی شافعی.");
 }
 
 function onHijriOffsetChange() {
   const val = document.getElementById("hijriOffsetSelect").value;
   localStorage.setItem("islamic_hijri_offset", val);
-  initApp();
+  updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
+initApp();
   showToast("ڕێکخستنی ڕۆژی کۆچی نوێکرایەوە.");
 }
 
@@ -4109,6 +4283,179 @@ if (document.getElementById("schoolSelect")) {
 const savedHijriOffset = localStorage.getItem("islamic_hijri_offset") || "0";
 if (document.getElementById("hijriOffsetSelect")) {
   document.getElementById("hijriOffsetSelect").value = savedHijriOffset;
+}
+
+
+// --- 10 New Features JS ---
+function updateLiveClockAndGregorian() {
+  const now = new Date();
+  const clockEl = document.getElementById("liveClockDigital");
+  if (clockEl) {
+    clockEl.textContent = now.toTimeString().slice(0, 8);
+  }
+  const gregEl = document.getElementById("gregorianFullDate");
+  if (gregEl) {
+    const daysKu = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"];
+    const dName = daysKu[now.getDay()];
+    gregEl.textContent = `ڕۆژی ${dName} — ${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")} زایینی`;
+  }
+}
+setInterval(updateLiveClockAndGregorian, 1000);
+
+function calculateIslamicAge() {
+  const val = document.getElementById("birthDateInput")?.value;
+  const resEl = document.getElementById("islamicAgeResult");
+  if (!val || !resEl) {
+    showToast("تکایە بەرواری لەدایکبوونت هەڵبژێرە.");
+    return;
+  }
+  const birth = new Date(val);
+  const now = new Date();
+  const diffDays = Math.floor((now - birth) / 86400000);
+  if (diffDays < 0) {
+    resEl.textContent = "بەروارەکە لە داهاتوودایە!";
+    return;
+  }
+  const gregYears = (diffDays / 365.2425).toFixed(1);
+  const hijriYears = (diffDays / 354.367).toFixed(1);
+  resEl.innerHTML = `✅ تەمەنت بە زایینی: <strong style="color:var(--accent);">${gregYears} ساڵ</strong> | بە کۆچی: <strong style="color:var(--gold);">${hijriYears} ساڵ</strong> (${diffDays.toLocaleString("en-US")} ڕۆژ)`;
+}
+
+let showImanPillars = false;
+function togglePillarsView() {
+  showImanPillars = !showImanPillars;
+  const box = document.getElementById("pillarsContentBox");
+  if (!box) return;
+  if (showImanPillars) {
+    box.innerHTML = `
+      <strong>٦ پایەکەی ئیمان (باوەڕ):</strong><br>
+      ١. باوەڕبوون بە خودای تاک و تەنها<br>
+      ٢. باوەڕبوون بە فریشتەکانی خودا<br>
+      ٣. باوەڕبوون بە کتێبە ئاسمانییەکان<br>
+      ٤. باوەڕبوون بە پێغەمبەران<br>
+      ٥. باوەڕبوون بە ڕۆژی دوایی (قیامەت)<br>
+      ٦. باوەڕبوون بە قەزا و قەدەر (خێر و شەڕی لە خوداوەیە).
+    `;
+  } else {
+    box.innerHTML = `
+      <strong>٥ پایەکەی ئیسلام:</strong><br>
+      ١. شایەتمان (أشهد أن لا إله إلا الله وأشهد أن محمداً رسول الله)<br>
+      ٢. ئەنجامدانی پێنج نوێژەکە<br>
+      ٣. دانی زەکاتی ماڵ<br>
+      ٤. ڕۆژووگرتنی مانگی ڕەمەزان<br>
+      ٥. حەجکردنی ماڵی خودا بۆ کەسێک توانای هەبێت.
+    `;
+  }
+}
+
+let preAdhanEnabled = localStorage.getItem("islamic_pre_adhan") !== "0";
+let lastPreAdhanKey = "";
+function togglePreAdhanAlert() {
+  preAdhanEnabled = !preAdhanEnabled;
+  localStorage.setItem("islamic_pre_adhan", preAdhanEnabled ? "1" : "0");
+  const btn = document.getElementById("preAdhanToggleBtn");
+  if (btn) {
+    btn.textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+    btn.style.color = preAdhanEnabled ? "var(--accent)" : "var(--danger)";
+  }
+  showToast(preAdhanEnabled ? "ئاگادارکەرەوەی ١٠ خولەک پێش بانگ چالاک کرا." : "ئاگادارکەرەوەی پێش بانگ داخرا.");
+}
+
+setInterval(() => {
+  if (!preAdhanEnabled || !prayerTimes.Fajr) return;
+  const now = new Date();
+  if (now.getSeconds() !== 0) return;
+  for (let key in namesKu) {
+    const [h, m] = (prayerTimes[key] || "00:00").split(":").map(Number);
+    const pDate = new Date();
+    pDate.setHours(h, m, 0, 0);
+    const diffMin = Math.round((pDate - now) / 60000);
+    const stamp = `${now.toDateString()}_${key}`;
+    if (diffMin === 10 && lastPreAdhanKey !== stamp) {
+      lastPreAdhanKey = stamp;
+      showToast(`⏰ ١٠ خولەک ماوە بۆ بانگی ${namesKu[key]} — خۆت ئامادە بکە بۆ نوێژ.`);
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+  }
+}, 1000);
+
+const islamicQuotes = [
+  { text: "هەر کەسێک نێوانی خۆی و خودا چاک بکات، خودا نێوانی ئەو و خەڵک چاک دەکات.", author: "عومەری کوڕی خەتتاب (ڕەزای خودای لێبێت)" },
+  { text: "دڵەکانیش وەک جەستە ماندوو دەبن، بۆیە بە حیکمەت و یادی خودا پشوویان پێ بدەن.", author: "عەلی کوڕی ئەبوتاڵیب (ڕەزای خودای لێبێت)" },
+  { text: "ئەوەی دونیای بۆ قیامەت بفرۆشێت هەردووکیان دەباتەوە، و ئەوەی قیامەت بە دونیا بفرۆشێت هەردووکیان دەدۆڕێنێت.", author: "حەسەنی بەسری" },
+  { text: "ئارامگرتن نیوەی ئیمانە، و یەقین هەموو ئیمانە.", author: "عەبدوڵڵای کوڕی مەسعود" },
+  { text: "زۆرترین شت کە مرۆڤ دەباتە بەهەشتەوە: تەقوای خودا و ڕەوشت بەرزییە.", author: "فەرموودەی پێغەمبەر ﷺ" }
+];
+let quoteIdx = 0;
+function renderIslamicQuote() {
+  const q = islamicQuotes[quoteIdx % islamicQuotes.length];
+  const tEl = document.getElementById("islamicQuoteText");
+  const aEl = document.getElementById("islamicQuoteAuthor");
+  if (tEl) tEl.textContent = `"${q.text}"`;
+  if (aEl) aEl.textContent = `— ${q.author}`;
+}
+function nextIslamicQuote() {
+  quoteIdx = (quoteIdx + 1) % islamicQuotes.length;
+  renderIslamicQuote();
+}
+
+let kurdishFontSize = parseInt(localStorage.getItem("islamic_ku_font") || "14", 10);
+function changeKurdishFontSize(delta) {
+  kurdishFontSize = Math.min(22, Math.max(11, kurdishFontSize + delta));
+  localStorage.setItem("islamic_ku_font", String(kurdishFontSize));
+  document.querySelectorAll(".ayah-kurdish").forEach(el => {
+    el.style.fontSize = kurdishFontSize + "px";
+  });
+  showToast(`قەبارەی فۆنتی کوردی: ${kurdishFontSize}px`);
+}
+
+function toggleKhatmaDuaBox() {
+  const p = document.getElementById("khatmaDuaPanel");
+  if (p) p.style.display = p.style.display === "none" ? "block" : "none";
+}
+
+function calcQuranReward() {
+  const pages = parseInt(document.getElementById("quranPagesInput")?.value || "0", 10);
+  const res = document.getElementById("quranRewardResult");
+  if (!res) return;
+  if (!pages || pages <= 0) {
+    res.textContent = "پاداشتی خەمڵێنراو: 0 چاکە";
+    return;
+  }
+  // Average ~500 letters per page * 10 hasanat = 5000 hasanat per page
+  const hasanat = pages * 5000;
+  res.textContent = `پاداشتی خەمڵێنراو: نزیکەی ${hasanat.toLocaleString("en-US")} چاکە (هەر پیتێک ١٠ چاکە)`;
+}
+
+let isEveningAzkar = false;
+function toggleMorningEveningAzkar() {
+  isEveningAzkar = !isEveningAzkar;
+  const btn = document.getElementById("meAzkarBtn");
+  const box = document.getElementById("meAzkarContent");
+  if (btn) btn.textContent = isEveningAzkar ? "بەیانیان ↻" : "ئێواران ↻";
+  if (!box) return;
+  if (isEveningAzkar) {
+    box.innerHTML = `
+      <strong>زیکری ئێواران:</strong><br>
+      أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.<br>
+      <span style="font-size:11px; color:var(--text-muted);">ئێوارەمان کردەوە و هەموو موڵک و دەسەڵاتیش هەر بۆ خودایە...</span>
+    `;
+  } else {
+    box.innerHTML = `
+      <strong>زیکری بەیانیان:</strong><br>
+      أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.<br>
+      <span style="font-size:11px; color:var(--text-muted);">بەیانیمان کردەوە و هەموو موڵک و دەسەڵاتیش هەر بۆ خودایە...</span>
+    `;
+  }
+}
+
+function pickRandomAllahName() {
+  const idx = Math.floor(Math.random() * allahNames.length);
+  const [ar, ku] = allahNames[idx];
+  const nEl = document.getElementById("spotlightAllahName");
+  const mEl = document.getElementById("spotlightAllahMeaning");
+  if (nEl) nEl.textContent = ar;
+  if (mEl) mEl.textContent = `${idx + 1}. ${ku}`;
 }
 
 // Initial Boot
@@ -4166,6 +4513,12 @@ switchGuidePanel("wudu");
 updateRamadanCountdown();
 renderUserFavoriteSurahs();
 registerOfflinePWA();
+updateLiveClockAndGregorian();
+renderIslamicQuote();
+pickRandomAllahName();
+if (document.getElementById("preAdhanToggleBtn")) {
+  document.getElementById("preAdhanToggleBtn").textContent = preAdhanEnabled ? "چالاک" : "ناچالاک";
+}
 initApp();
 </script>
 </body>
